@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>CATALOGUS — catalog de software local și trade-free</title>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d2330;--mute:#5b6475;--line:#dcd9cf;--acc:#1f6f5c;--acc-ink:#fff;--warn:#8a5a00;--ok:#1f6f5c;--chip:#eef3f0;--focus:#0b57d0}
+:root[data-theme=dark]{--bg:#14171c;--panel:#1c2027;--ink:#e8eaee;--mute:#a2a9b6;--line:#2e343e;--acc:#5fc2a7;--acc-ink:#0d1a16;--warn:#e3b04b;--ok:#5fc2a7;--chip:#242a31;--focus:#8ab4f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171c;--panel:#1c2027;--ink:#e8eaee;--mute:#a2a9b6;--line:#2e343e;--acc:#5fc2a7;--acc-ink:#0d1a16;--warn:#e3b04b;--ok:#5fc2a7;--chip:#242a31;--focus:#8ab4f8}}
+*{box-sizing:border-box}
+html{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink)}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header.top{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding:.9rem 1.25rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{margin:0;font-weight:800;letter-spacing:.12em;font-size:1.25rem}
+.tag{color:var(--mute);flex:1 1 18rem;font-size:.95rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:.5rem;padding:.4rem .8rem}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.layout{display:grid;grid-template-columns:17rem 1fr;gap:1.25rem;padding:1.25rem;max-width:1400px;margin:0 auto}
+@media (max-width:820px){.layout{grid-template-columns:1fr}}
+aside{align-self:start;position:sticky;top:.75rem;display:flex;flex-direction:column;gap:1rem}
+@media (max-width:820px){aside{position:static}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:.8rem}
+.box h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 .5rem}
+.cats{display:flex;flex-direction:column;gap:.15rem}
+.cat{display:flex;justify-content:space-between;gap:.5rem;text-align:left;border:0;background:none;padding:.3rem .5rem;border-radius:.4rem}
+.cat:hover{background:var(--chip)}
+.cat[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.cat .n{opacity:1;color:var(--muted,inherit);font-variant-numeric:tabular-nums}
+.f{display:flex;flex-direction:column;gap:.5rem}
+.f label{display:flex;gap:.5rem;align-items:center}
+.f select,.f input[type=search],.f input[type=text]{width:100%;padding:.4rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.bar input[type=search]{flex:1 1 16rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--panel)}
+.count{color:var(--mute);margin:0 0 .75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.9rem;list-style:none;margin:0;padding:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:.9rem;display:flex;flex-direction:column;gap:.5rem;position:relative}
+.card h3{margin:0;font-size:1.05rem}
+.card h3 button{border:0;background:none;padding:0;font-weight:700;text-align:left}
+.card h3 button:hover{color:var(--acc);text-decoration:underline}
+.card p{margin:0;color:var(--mute);font-size:.93rem}
+.row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.05rem .55rem;font-size:.78rem}
+.star{position:absolute;top:.55rem;right:.55rem;border:0;background:none;font-size:1.3rem;line-height:1;padding:.2rem .35rem;border-radius:.4rem}
+.star[aria-pressed=true]{color:var(--warn)}
+.meter{display:inline-flex;gap:2px;vertical-align:middle}
+.meter i{width:.7rem;height:.5rem;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--ok)}
+.meter i.half{background:linear-gradient(90deg,var(--ok) 50%,var(--line) 50%)}
+.score{font-size:.8rem;color:var(--mute)}
+.unrev{font-size:.75rem;color:var(--warn)}
+dialog{border:1px solid var(--line);border-radius:.9rem;background:var(--panel);color:var(--ink);padding:0;width:min(46rem,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dl{padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.8rem;overflow:auto;max-height:88vh}
+.dl h2{margin:0}
+.dl table{border-collapse:collapse;width:100%}
+.dl th,.dl td{text-align:left;padding:.3rem .4rem;border-bottom:1px solid var(--line);font-size:.92rem}
+.mk{font-weight:700}
+.mk.yes{color:var(--ok)}.mk.partial{color:var(--warn)}.mk.no{color:#b3261e}.mk.unknown{color:var(--mute)}
+.dl textarea{width:100%;min-height:9rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.form .w{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem}
+.form input,.form select,.form textarea{padding:.4rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg)}
+.form textarea{min-height:3.2rem}
+.msg{min-height:1.4rem;font-size:.9rem}
+.msg.err{color:#b3261e}.msg.ok{color:var(--ok)}
+footer{max-width:1400px;margin:0 auto;padding:1rem 1.25rem 2rem;color:var(--mute);font-size:.85rem}
+.chip.tg{cursor:pointer}.chip.tg[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.chip.st{border-color:var(--warn);color:var(--warn)}.rv{border-top:1px solid var(--line);padding:.4rem 0;font-size:.92rem}
+.cmp{display:inline-flex;gap:.3rem;align-items:center;font-size:.8rem;color:var(--mute)}
+.bar2{height:.55rem;border-radius:3px;background:var(--acc);min-width:2px}.st-row{display:grid;grid-template-columns:11rem 1fr 2.5rem;gap:.5rem;align-items:center;font-size:.88rem}
+.cmpt{overflow:auto}.cmpt td,.cmpt th{vertical-align:top}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{aside,.tools,.bar,.star,footer{display:none}.layout{display:block}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 class="brand">CATALOGUS</h1>
+  <div class="tag" id="tagline"></div>
+  <div class="tools">
+    <button class="btn" id="b-dice"></button>
+    <button class="btn" id="b-rev"></button>
+    <button class="btn" id="b-stats"></button>
+    <button class="btn" id="b-kit"></button>
+    <button class="btn" id="b-add"></button>
+    <select class="btn" id="lang" aria-label="Language"></select>
+    <button class="btn" id="b-theme"></button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <section class="box"><h2 id="h-cats"></h2><div class="cats" id="cats" role="group"></div></section>
+    <section class="box"><h2 id="h-tags"></h2><div class="row" id="tags"></div></section>
+    <section class="box"><h2 id="h-filters"></h2>
+      <div class="f">
+        <fieldset style="border:0;padding:0;margin:0"><legend class="sr" id="lg-plat"></legend><div id="plats" class="f"></div></fieldset>
+        <label><span class="sr" id="lb-fam"></span><select id="fam"></select></label>
+        <label><span class="sr" id="lb-min"></span><select id="min"></select></label>
+        <label><input type="checkbox" id="offline"><span id="lb-offline"></span></label>
+        <label><input type="checkbox" id="rejected"><span id="lb-rejected"></span></label>
+        <button class="btn" id="reset"></button>
+      </div>
+    </section>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <label class="sr" for="q" id="lb-q"></label>
+      <input type="search" id="q" autocomplete="off">
+      <label class="sr" for="sort" id="lb-sort"></label>
+      <select id="sort" class="btn"></select>
+      <button class="btn" id="b-csv"></button>
+      <button class="btn primary" id="b-cmp" hidden></button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+  </main>
+</div>
+
+<footer id="foot"></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dl" id="dlg-body"></div></dialog>
+
+<script type="application/json" id="catalog-data">__CATALOG__</script>
+<script>
+(() => {
+'use strict';
+const DATA = JSON.parse(document.getElementById('catalog-data').textContent);
+const $ = (id) => document.getElementById(id);
+const PLAT = { windows: 'Windows', macos: 'macOS', linux: 'Linux', android: 'Android', ios: 'iOS' };
+const CRIT = ['openSource', 'offline', 'noAccount', 'noTelemetry', 'noAds'];
+const POINTS = { yes: 1, partial: 0.5, no: 0, unknown: 0 };
+const MARK = { yes: '✓', partial: '≈', no: '✗', unknown: '?' };
+
+const S = {
+  ro: {
+    tagline: 'Catalog de software cross-platform care rulează complet local, fără cont, fără urmărire, fără reclame. Funcționează offline, într-un singur fișier.',
+    kit: 'Kitul meu', add: 'Adaugă / importă', theme: 'Temă', cats: 'Categorii', filters: 'Filtre',
+    all: 'Toate categoriile', platAll: 'Rulează pe', famAny: 'Orice licență', fam_permissive: 'Permisivă (MIT, Apache, BSD…)',
+    fam_weak: 'Copyleft slab (LGPL, MPL…)', fam_copyleft: 'Copyleft (GPL, AGPL)', fam_other: 'Altă licență',
+    minAny: 'Orice nivel trade-free', minN: (n) => `Trade-free estimat ≥ ${n}/5`, offlineOnly: 'Doar cele care merg complet offline',
+    reset: 'Resetează filtrele', searchPh: 'Caută după nume, funcție sau programul pe care îl înlocuiește (ex. „photoshop”)…',
+    sortName: 'Sortare: nume', sortScore: 'Sortare: trade-free', n: (n) => (n === 1 ? '1 program' : `${n} programe`), none: 'Nimic găsit. Încearcă alt termen sau resetează filtrele.',
+    star: 'Adaugă în kit', unstar: 'Scoate din kit', open: 'Detalii', unrev: 'neverificat', rev: 'verificat',
+    homepage: 'Pagina oficială', replaces: 'Alternativă la', tags: 'Etichete', license: 'Licență', platforms: 'Platforme', criteria: 'Criterii trade-free',
+    c_openSource: 'Cod sursă deschis', c_offline: 'Funcționează complet offline', c_noAccount: 'Fără cont obligatoriu', c_noTelemetry: 'Fără telemetrie', c_noAds: 'Fără reclame / oferte sponsorizate',
+    v_yes: 'da', v_partial: 'parțial', v_no: 'nu', v_unknown: 'neverificat', close: 'Închide', copyJson: 'Copiază JSON', copied: 'Copiat.',
+    kitTitle: 'Kitul meu de software', kitEmpty: 'Kitul e gol. Apasă ☆ pe un program ca să-l adaugi.', expMd: 'Exportă Markdown', expJson: 'Exportă JSON', clear: 'Golește kitul',
+    addTitle: 'Adaugă sau importă intrări', addHelp: 'Intrările adăugate rămân doar în acest browser (stocare locală). Ca să le păstrezi permanent, copiază JSON-ul în data/catalog.json și rebuild.',
+    f_name: 'Nume', f_cat: 'Categorie', f_plat: 'Platforme (separate prin virgulă: windows, macos, linux, android, ios)', f_license: 'Licență', f_home: 'Pagina oficială (https://…)',
+    f_ro: 'Descriere (română, max. 160 car.)', f_en: 'Descriere (engleză, max. 160 car.)', f_repl: 'Alternativă la (separate prin virgulă)', gen: 'Generează JSON', addLocal: 'Adaugă local',
+    importLbl: 'Sau importă un fișier / lipește JSON (o intrare sau o listă):', importBtn: 'Importă', pick: 'Alege fișier…', removeLocal: 'Șterge intrările locale',
+    invalid: (m) => `Invalid: ${m}`, added: (n) => `Adăugate: ${n}.`, removed: 'Intrările locale au fost șterse.',
+    local: 'local', foot: 'CATALOGUS · licență Apache-2.0 · implementare clean-room, fără cod, texte sau grafică preluate de la alte cataloage · datele sunt evaluări editoriale preliminare — verifică licența și comportamentul la sursă. Nicio cerere de rețea nu pornește din această pagină; linkurile se deschid doar la click.',
+    dice: '🎲 Alege-mi unul', revs: 'Recenzii', tagsH: 'Etichete', showRejected: 'Arată și intrările respinse', pending: 'în așteptare', rejected: 'respins',
+    reviewsTitle: 'Recenziile mele (locale)', noReviews: 'Nicio recenzie încă.', reviewPh: 'Experiența ta cu acest program (rămâne doar în browser)…', saveReview: 'Salvează recenzia', expRev: 'Exportă recenziile (JSON)',
+    markRejected: 'Marchează respins', accept: 'Acceptă', rejReason: 'respins local', modTitle: 'Moderare locală',
+    stats: 'Statistici', csv: 'Export CSV', cmp: 'Compară', cmpBtn: (n) => `Compară (${n})`, cmpMax: 'Poți compara cel mult 3 programe.', statsTitle: 'Statistici catalog', byCat: 'Pe categorii', byPlat: 'Pe platforme', byFam: 'Pe familii de licență', avg: 'Scor mediu estimat', total: 'Total programe', withInstall: 'Cu comenzi de instalare', reviewedN: 'Verificate la sursă', summary: 'Descriere', category: 'Categorie',
+    copy: 'Copiază', sources: 'Listat și în', install: 'Instalare (comenzi indicative — verifică ID-ul în managerul tău de pachete)', scriptWinget: 'Script winget (.ps1)', scriptBrew: 'Script Homebrew (.sh)', scriptFlatpak: 'Script Flatpak (.sh)',
+    unrevNote: 'Criteriile acestei intrări nu au fost încă verificate pe sursă.', score: (s) => `${s}/5 estimat`,
+  },
+  en: {
+    tagline: 'A catalogue of cross-platform software that runs entirely locally: no account, no tracking, no ads. Works offline, in a single file.',
+    kit: 'My kit', add: 'Add / import', theme: 'Theme', cats: 'Categories', filters: 'Filters',
+    all: 'All categories', platAll: 'Runs on', famAny: 'Any licence', fam_permissive: 'Permissive (MIT, Apache, BSD…)',
+    fam_weak: 'Weak copyleft (LGPL, MPL…)', fam_copyleft: 'Copyleft (GPL, AGPL)', fam_other: 'Other licence',
+    minAny: 'Any trade-free level', minN: (n) => `Estimated trade-free ≥ ${n}/5`, offlineOnly: 'Only fully offline software',
+    reset: 'Reset filters', searchPh: 'Search by name, purpose, or the program it replaces (e.g. “photoshop”)…',
+    sortName: 'Sort: name', sortScore: 'Sort: trade-free', n: (n) => (n === 1 ? '1 program' : `${n} programs`), none: 'Nothing found. Try another term or reset the filters.',
+    star: 'Add to kit', unstar: 'Remove from kit', open: 'Details', unrev: 'unverified', rev: 'verified',
+    homepage: 'Official page', replaces: 'Alternative to', tags: 'Tags', license: 'Licence', platforms: 'Platforms', criteria: 'Trade-free criteria',
+    c_openSource: 'Open source', c_offline: 'Works fully offline', c_noAccount: 'No account required', c_noTelemetry: 'No telemetry', c_noAds: 'No ads / sponsored offers',
+    v_yes: 'yes', v_partial: 'partly', v_no: 'no', v_unknown: 'unverified', close: 'Close', copyJson: 'Copy JSON', copied: 'Copied.',
+    kitTitle: 'My software kit', kitEmpty: 'Your kit is empty. Press ☆ on a program to add it.', expMd: 'Export Markdown', expJson: 'Export JSON', clear: 'Empty kit',
+    addTitle: 'Add or import entries', addHelp: 'Entries you add stay in this browser only (local storage). To keep them for good, copy the JSON into data/catalog.json and rebuild.',
+    f_name: 'Name', f_cat: 'Category', f_plat: 'Platforms (comma-separated: windows, macos, linux, android, ios)', f_license: 'Licence', f_home: 'Official page (https://…)',
+    f_ro: 'Description (Romanian, max 160 chars)', f_en: 'Description (English, max 160 chars)', f_repl: 'Alternative to (comma-separated)', gen: 'Generate JSON', addLocal: 'Add locally',
+    importLbl: 'Or import a file / paste JSON (one entry or a list):', importBtn: 'Import', pick: 'Choose file…', removeLocal: 'Delete local entries',
+    invalid: (m) => `Invalid: ${m}`, added: (n) => `Added: ${n}.`, removed: 'Local entries deleted.',
+    local: 'local', foot: 'CATALOGUS · Apache-2.0 licence · clean-room implementation, no code, text or artwork taken from other catalogues · data are preliminary editorial assessments — check licence and behaviour at the source. This page makes no network requests; links open only when clicked.',
+    dice: '🎲 Throw the dice', revs: 'Reviews', tagsH: 'Tags', showRejected: 'Also show rejected entries', pending: 'pending', rejected: 'rejected',
+    reviewsTitle: 'My reviews (local)', noReviews: 'No reviews yet.', reviewPh: 'Your experience with this program (stays in this browser)…', saveReview: 'Save review', expRev: 'Export reviews (JSON)',
+    markRejected: 'Mark rejected', accept: 'Accept', rejReason: 'rejected locally', modTitle: 'Local moderation',
+    stats: 'Statistics', csv: 'Export CSV', cmp: 'Compare', cmpBtn: (n) => `Compare (${n})`, cmpMax: 'You can compare at most 3 programs.', statsTitle: 'Catalogue statistics', byCat: 'By category', byPlat: 'By platform', byFam: 'By licence family', avg: 'Average estimated score', total: 'Total programs', withInstall: 'With install commands', reviewedN: 'Verified at source', summary: 'Description', category: 'Category',
+    copy: 'Copy', sources: 'Also listed in', install: 'Install (indicative commands — check the ID in your package manager)', scriptWinget: 'winget script (.ps1)', scriptBrew: 'Homebrew script (.sh)', scriptFlatpak: 'Flatpak script (.sh)',
+    unrevNote: "This entry's criteria have not yet been checked at the source.", score: (s) => `${s}/5 estimated`,
+  },
+};
+
+const LANGS = { ro: 'Română', en: 'English', hu: 'Magyar', de: 'Deutsch', fr: 'Français' };
+function pickLang(saved) {
+  if (saved && LANGS[saved]) return saved;
+  const n = (navigator.language || 'ro').toLowerCase().slice(0, 2);
+  return LANGS[n] ? n : 'en';
+}
+Object.assign(S, {
+  hu: {
+    tagline: 'Többplatformos szoftverkatalógus, amely teljesen helyben fut: fiók, nyomkövetés és reklámok nélkül. Offline működik, egyetlen fájlban.',
+    kit: 'Készletem', add: 'Hozzáadás / import', theme: 'Téma', cats: 'Kategóriák', filters: 'Szűrők', all: 'Minden kategória', platAll: 'Platform',
+    famAny: 'Bármely licenc', fam_permissive: 'Megengedő (MIT, Apache, BSD…)', fam_weak: 'Gyenge copyleft (LGPL, MPL…)', fam_copyleft: 'Copyleft (GPL, AGPL)', fam_other: 'Egyéb licenc',
+    minAny: 'Bármely trade-free szint', minN: (n) => `Becsült trade-free ≥ ${n}/5`, offlineOnly: 'Csak teljesen offline', reset: 'Szűrők törlése',
+    searchPh: 'Keresés névre, funkcióra vagy a kiváltott programra (pl. „photoshop”)…', sortName: 'Rendezés: név', sortScore: 'Rendezés: trade-free', n: (n) => `${n} program`,
+    none: 'Nincs találat. Próbálj más kifejezést, vagy töröld a szűrőket.', star: 'Hozzáadás a készlethez', unstar: 'Eltávolítás a készletből', open: 'Részletek',
+    unrev: 'nem ellenőrzött', rev: 'ellenőrizve', homepage: 'Hivatalos oldal', replaces: 'Alternatíva ehhez', tags: 'Címkék', license: 'Licenc', platforms: 'Platformok', criteria: 'Trade-free szempontok',
+    c_openSource: 'Nyílt forráskód', c_offline: 'Teljesen offline működik', c_noAccount: 'Nem kér fiókot', c_noTelemetry: 'Nincs telemetria', c_noAds: 'Nincs reklám / szponzorált ajánlat',
+    v_yes: 'igen', v_partial: 'részben', v_no: 'nem', v_unknown: 'nem ellenőrzött', close: 'Bezárás', copy: 'Másolás', copied: 'Másolva.',
+    kitTitle: 'Szoftverkészletem', kitEmpty: 'A készlet üres. Nyomd meg a ☆ gombot egy programnál.', expMd: 'Markdown export', expJson: 'JSON export', clear: 'Készlet ürítése',
+    dice: '🎲 Dobj egyet', revs: 'Vélemények', tagsH: 'Címkék', pending: 'függőben', rejected: 'elutasítva', score: (s) => `${s}/5 becsült`,
+    stats: 'Statisztika', csv: 'CSV export', cmp: 'Összehasonlít', cmpBtn: (n) => `Összehasonlít (${n})`, summary: 'Leírás', category: 'Kategória',
+    install: 'Telepítés (tájékoztató parancsok — ellenőrizd az azonosítót)', docTitle: 'CATALOGUS — helyi, trade-free szoftverkatalógus',
+    foot: 'CATALOGUS · Apache-2.0 licenc · clean-room megvalósítás · az adatok előzetes szerkesztői értékelések — ellenőrizd a forrásnál. Az oldal nem indít hálózati kérést; a hivatkozások csak kattintásra nyílnak meg.',
+  },
+  de: {
+    tagline: 'Katalog plattformübergreifender Software, die vollständig lokal läuft: ohne Konto, ohne Tracking, ohne Werbung. Funktioniert offline, in einer einzigen Datei.',
+    kit: 'Mein Set', add: 'Hinzufügen / importieren', theme: 'Design', cats: 'Kategorien', filters: 'Filter', all: 'Alle Kategorien', platAll: 'Läuft auf',
+    famAny: 'Beliebige Lizenz', fam_permissive: 'Permissiv (MIT, Apache, BSD …)', fam_weak: 'Schwaches Copyleft (LGPL, MPL …)', fam_copyleft: 'Copyleft (GPL, AGPL)', fam_other: 'Andere Lizenz',
+    minAny: 'Beliebige Trade-free-Stufe', minN: (n) => `Geschätzt trade-free ≥ ${n}/5`, offlineOnly: 'Nur vollständig offline', reset: 'Filter zurücksetzen',
+    searchPh: 'Suche nach Name, Zweck oder ersetztem Programm (z. B. „photoshop“) …', sortName: 'Sortierung: Name', sortScore: 'Sortierung: trade-free', n: (n) => (n === 1 ? '1 Programm' : `${n} Programme`),
+    none: 'Nichts gefunden. Anderen Begriff versuchen oder Filter zurücksetzen.', star: 'Zum Set hinzufügen', unstar: 'Aus dem Set entfernen', open: 'Details',
+    unrev: 'ungeprüft', rev: 'geprüft', homepage: 'Offizielle Seite', replaces: 'Alternative zu', tags: 'Schlagwörter', license: 'Lizenz', platforms: 'Plattformen', criteria: 'Trade-free-Kriterien',
+    c_openSource: 'Quelloffen', c_offline: 'Funktioniert vollständig offline', c_noAccount: 'Kein Konto nötig', c_noTelemetry: 'Keine Telemetrie', c_noAds: 'Keine Werbung / gesponserte Angebote',
+    v_yes: 'ja', v_partial: 'teilweise', v_no: 'nein', v_unknown: 'ungeprüft', close: 'Schließen', copy: 'Kopieren', copied: 'Kopiert.',
+    kitTitle: 'Mein Software-Set', kitEmpty: 'Das Set ist leer. Drücke ☆ bei einem Programm.', expMd: 'Markdown exportieren', expJson: 'JSON exportieren', clear: 'Set leeren',
+    dice: '🎲 Zufallstreffer', revs: 'Bewertungen', tagsH: 'Schlagwörter', pending: 'ausstehend', rejected: 'abgelehnt', score: (s) => `${s}/5 geschätzt`,
+    stats: 'Statistik', csv: 'CSV-Export', cmp: 'Vergleichen', cmpBtn: (n) => `Vergleichen (${n})`, summary: 'Beschreibung', category: 'Kategorie',
+    install: 'Installation (Richtwerte — ID im eigenen Paketmanager prüfen)', docTitle: 'CATALOGUS — lokaler, trade-free Softwarekatalog',
+    foot: 'CATALOGUS · Apache-2.0-Lizenz · Clean-Room-Umsetzung · Die Daten sind vorläufige redaktionelle Einschätzungen — bitte an der Quelle prüfen. Diese Seite stellt keine Netzwerkanfragen; Links öffnen nur per Klick.',
+  },
+  fr: {
+    tagline: 'Catalogue de logiciels multiplateformes qui fonctionnent entièrement en local : sans compte, sans pistage, sans publicité. Fonctionne hors ligne, dans un seul fichier.',
+    kit: 'Ma sélection', add: 'Ajouter / importer', theme: 'Thème', cats: 'Catégories', filters: 'Filtres', all: 'Toutes les catégories', platAll: 'Fonctionne sur',
+    famAny: 'Toute licence', fam_permissive: 'Permissive (MIT, Apache, BSD…)', fam_weak: 'Copyleft faible (LGPL, MPL…)', fam_copyleft: 'Copyleft (GPL, AGPL)', fam_other: 'Autre licence',
+    minAny: 'Tout niveau trade-free', minN: (n) => `Trade-free estimé ≥ ${n}/5`, offlineOnly: 'Uniquement 100 % hors ligne', reset: 'Réinitialiser les filtres',
+    searchPh: 'Rechercher par nom, usage ou logiciel remplacé (ex. « photoshop »)…', sortName: 'Tri : nom', sortScore: 'Tri : trade-free', n: (n) => (n === 1 ? '1 logiciel' : `${n} logiciels`),
+    none: 'Rien trouvé. Essayez un autre terme ou réinitialisez les filtres.', star: 'Ajouter à la sélection', unstar: 'Retirer de la sélection', open: 'Détails',
+    unrev: 'non vérifié', rev: 'vérifié', homepage: 'Page officielle', replaces: 'Alternative à', tags: 'Étiquettes', license: 'Licence', platforms: 'Plateformes', criteria: 'Critères trade-free',
+    c_openSource: 'Code source ouvert', c_offline: 'Fonctionne entièrement hors ligne', c_noAccount: 'Aucun compte requis', c_noTelemetry: 'Pas de télémétrie', c_noAds: 'Pas de publicité / offres sponsorisées',
+    v_yes: 'oui', v_partial: 'en partie', v_no: 'non', v_unknown: 'non vérifié', close: 'Fermer', copy: 'Copier', copied: 'Copié.',
+    kitTitle: 'Ma sélection de logiciels', kitEmpty: 'La sélection est vide. Appuyez sur ☆ sur un logiciel.', expMd: 'Exporter en Markdown', expJson: 'Exporter en JSON', clear: 'Vider la sélection',
+    dice: '🎲 Au hasard', revs: 'Avis', tagsH: 'Étiquettes', pending: 'en attente', rejected: 'rejeté', score: (s) => `${s}/5 estimé`,
+    stats: 'Statistiques', csv: 'Export CSV', cmp: 'Comparer', cmpBtn: (n) => `Comparer (${n})`, summary: 'Description', category: 'Catégorie',
+    install: 'Installation (commandes indicatives — vérifiez l’identifiant dans votre gestionnaire de paquets)', docTitle: 'CATALOGUS — catalogue de logiciels locaux et trade-free',
+    foot: 'CATALOGUS · licence Apache-2.0 · implémentation clean-room · données = évaluations éditoriales préliminaires — à vérifier à la source. Cette page ne fait aucune requête réseau ; les liens ne s’ouvrent qu’au clic.',
+  },
+});
+S.ro.docTitle = 'CATALOGUS — catalog de software local și trade-free'; S.en.docTitle = 'CATALOGUS — local, trade-free software catalogue';
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('catalogus.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('catalogus.' + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+};
+
+const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const familyOf = (l) => (/LGPL|MPL|EPL/.test(l) ? 'weak' : /GPL/.test(l) ? 'copyleft' : /MIT|BSD|Apache|ISC|Unlicense|Zlib/.test(l) ? 'permissive' : 'other');
+const score = (e) => CRIT.reduce((s, k) => s + POINTS[e.criteria[k]], 0);
+
+const state = {
+  lang: pickLang(store.get('lang', null)),
+  theme: store.get('theme', null),
+  q: '', cat: '', tag: '', plats: new Set(), fam: '', min: 0, offline: false, rejected: false, sort: 'name',
+  kit: new Set(store.get('kit', [])), cmp: new Set(),
+};
+let EXTRA = store.get('extra', []);
+let REVIEWS = store.get('reviews', {});
+let ALL = [];
+const t = (k, ...a) => { const v = S[state.lang]?.[k] ?? S.en[k]; return typeof v === 'function' ? v(...a) : v; };
+const loc = (o) => o?.[state.lang] || o?.en || o?.ro || '';
+const catName = (id) => loc(DATA.categories.find((c) => c.id === id)?.name) || id;
+
+function prepare(e, local) {
+  const o = { ...e, local: !!local };
+  o.family = e.family || familyOf(e.license);
+  o.status = e.status || 'accepted';
+  o._hay = norm([e.name, e.summary.ro, e.summary.en, (e.tags || []).join(' '), (e.replaces || []).join(' '), e.license,
+    DATA.categories.map((c) => (c.id === e.category ? c.name.ro + ' ' + c.name.en : '')).join('')].join(' '));
+  return o;
+}
+function rebuild() {
+  ALL = DATA.entries.map((e) => prepare(e, false));
+  for (const e of EXTRA) { try { ALL.push(prepare(e, true)); } catch { /* skip malformed */ } }
+}
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, '');
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(k));
+  return el;
+}
+const safeUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; } };
+
+function meter(e) {
+  const s = score(e);
+  const m = h('span', { class: 'meter', 'aria-hidden': 'true' });
+  for (let i = 1; i <= 5; i++) m.append(h('i', { class: s >= i ? 'on' : s >= i - 0.5 ? 'half' : '' }));
+  return m;
+}
+
+function matchesNoTag(e) { const t0 = state.tag; state.tag = ''; const r = matches(e, false); state.tag = t0; return r; }
+function matches(e, skipCat) {
+  const toks = norm(state.q).split(/\s+/).filter(Boolean);
+  if (!skipCat && state.cat && e.category !== state.cat) return false;
+  if (state.plats.size && ![...state.plats].every((p) => e.platforms.includes(p))) return false;
+  if (state.fam && e.family !== state.fam) return false;
+  if (state.min && score(e) < state.min) return false;
+  if (state.offline && e.criteria.offline !== 'yes') return false;
+  if (state.tag && !(e.tags || []).includes(state.tag)) return false;
+  if (e.status === 'rejected' && !state.rejected) return false;
+  return toks.every((x) => e._hay.includes(x));
+}
+
+function render() {
+  const ak = document.activeElement?.dataset?.k;
+  document.documentElement.lang = state.lang;
+  $('tagline').textContent = t('tagline');
+  $('b-kit').textContent = `★ ${t('kit')} (${state.kit.size})`;
+  $('b-add').textContent = '＋ ' + t('add');
+  $('b-theme').textContent = '◐ ' + t('theme');
+  const lg = $('lang'); if (!lg.options.length) lg.replaceChildren(...Object.entries(LANGS).map(([k, v]) => h('option', { value: k }, v))); lg.value = state.lang;
+  $('h-cats').textContent = t('cats'); $('h-filters').textContent = t('filters');
+  $('lg-plat').textContent = t('platAll'); $('lb-fam').textContent = t('license'); $('lb-min').textContent = t('minAny');
+  $('lb-offline').textContent = t('offlineOnly'); $('reset').textContent = t('reset');
+  $('lb-q').textContent = t('searchPh'); $('q').placeholder = t('searchPh'); $('lb-sort').textContent = t('sortName');
+  $('foot').textContent = t('foot');
+  $('b-dice').textContent = t('dice'); $('b-stats').textContent = '📊 ' + t('stats'); $('b-csv').textContent = t('csv'); $('b-cmp').textContent = t('cmpBtn', state.cmp.size); $('b-cmp').hidden = state.cmp.size < 2; $('b-rev').textContent = '✎ ' + t('revs'); $('h-tags').textContent = t('tagsH'); $('lb-rejected').textContent = t('showRejected'); $('rejected').checked = state.rejected;
+  document.title = t('docTitle');
+
+  // categories (counts respect the other filters)
+  const counts = {}; let total = 0;
+  for (const e of ALL) if (matches(e, true)) { counts[e.category] = (counts[e.category] || 0) + 1; total++; }
+  const cats = $('cats'); cats.replaceChildren(
+    h('button', { class: 'cat', 'data-k': 'cat:', 'aria-pressed': String(!state.cat), onclick: () => { state.cat = ''; render(); } }, h('span', {}, t('all')), h('span', { class: 'n' }, total)),
+    ...DATA.categories.filter((c) => counts[c.id] || state.cat === c.id).map((c) =>
+      h('button', { class: 'cat', 'data-k': 'cat:' + c.id, 'aria-pressed': String(state.cat === c.id), onclick: () => { state.cat = c.id; render(); } }, h('span', {}, loc(c.name)), h('span', { class: 'n' }, counts[c.id] || 0))));
+
+  // filter controls (rebuilt only when language changes, values kept)
+  const plats = $('plats'); plats.replaceChildren(...Object.entries(PLAT).map(([k, v]) =>
+    h('label', {}, h('input', { type: 'checkbox', 'data-k': 'plat:' + k, checked: state.plats.has(k), onchange: (ev) => { ev.target.checked ? state.plats.add(k) : state.plats.delete(k); render(); } }), v)));
+  const fam = $('fam'); fam.replaceChildren(h('option', { value: '' }, t('famAny')), ...['permissive', 'weak', 'copyleft', 'other'].map((f) => h('option', { value: f }, t('fam_' + f)))); fam.value = state.fam;
+  const min = $('min'); min.replaceChildren(h('option', { value: '0' }, t('minAny')), ...[3, 4, 5].map((n) => h('option', { value: String(n) }, t('minN', n)))); min.value = String(state.min);
+  $('offline').checked = state.offline;
+  const sort = $('sort'); sort.replaceChildren(h('option', { value: 'name' }, t('sortName')), h('option', { value: 'score' }, t('sortScore'))); sort.value = state.sort;
+
+  const tc = {}; for (const e of ALL) if (matches(e, false) || (state.tag && (e.tags || []).includes(state.tag) && matchesNoTag(e))) for (const g of e.tags || []) tc[g] = (tc[g] || 0) + 1;
+  const top = Object.entries(tc).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 24);
+  $('tags').replaceChildren(...top.map(([g, n]) => h('button', { class: 'chip tg', 'data-k': 'tag:' + g, 'aria-pressed': String(state.tag === g), onclick: () => { state.tag = state.tag === g ? '' : g; render(); } }, `${g} · ${n}`)));
+  // results
+  const list = ALL.filter((e) => matches(e, false)).sort((a, b) =>
+    state.sort === 'score' ? score(b) - score(a) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  $('count').textContent = t('n', list.length);
+  $('grid').replaceChildren(...(list.length ? list.map(card) : [h('li', { class: 'count' }, t('none'))]));
+  if (ak) document.querySelector(`[data-k="${CSS.escape(ak)}"]`)?.focus();
+  saveHash();
+}
+
+function saveHash() {
+  const p = new URLSearchParams();
+  if (state.q) p.set('q', state.q); if (state.cat) p.set('cat', state.cat); if (state.tag) p.set('tag', state.tag);
+  if (state.plats.size) p.set('plat', [...state.plats].join(',')); if (state.fam) p.set('fam', state.fam); if (state.min) p.set('min', String(state.min));
+  if (state.offline) p.set('offline', '1'); if (state.rejected) p.set('rejected', '1'); if (state.sort !== 'name') p.set('sort', state.sort);
+  const hash = p.toString();
+  try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch { /* ignore */ }
+}
+function loadHash() {
+  const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+  state.q = p.get('q') || ''; state.cat = p.get('cat') || ''; state.tag = p.get('tag') || '';
+  state.plats = new Set((p.get('plat') || '').split(',').filter((x) => PLAT[x]));
+  state.fam = ['permissive', 'weak', 'copyleft', 'other'].includes(p.get('fam')) ? p.get('fam') : '';
+  state.min = [3, 4, 5].includes(Number(p.get('min'))) ? Number(p.get('min')) : 0;
+  state.offline = p.get('offline') === '1'; state.rejected = p.get('rejected') === '1'; state.sort = p.get('sort') === 'score' ? 'score' : 'name';
+  $('q').value = state.q;
+}
+
+function card(e) {
+  const starred = state.kit.has(e.id);
+  return h('li', { class: 'card' },
+    h('button', { class: 'star', 'data-k': 'star:' + e.id, 'aria-pressed': String(starred), title: t(starred ? 'unstar' : 'star'), 'aria-label': `${t(starred ? 'unstar' : 'star')}: ${e.name}`, onclick: () => toggleKit(e.id) }, starred ? '★' : '☆'),
+    h('h3', {}, h('button', { onclick: () => openDetail(e), 'aria-label': `${t('open')}: ${e.name}` }, e.name)),
+    h('p', {}, loc(e.summary)),
+    h('div', { class: 'row' }, ...e.platforms.map((p) => h('span', { class: 'chip' }, PLAT[p] || p)), h('span', { class: 'chip' }, e.license)),
+    h('label', { class: 'cmp' }, h('input', { type: 'checkbox', 'data-k': 'cmp:' + e.id, checked: state.cmp.has(e.id), onchange: (ev) => { if (ev.target.checked) { if (state.cmp.size >= 3) { ev.target.checked = false; $('count').textContent = t('cmpMax'); return; } state.cmp.add(e.id); } else state.cmp.delete(e.id); render(); } }), t('cmp')),
+    h('div', { class: 'row' }, meter(e), h('span', { class: 'score' }, t('score', score(e))), e.reviewed ? null : h('span', { class: 'unrev' }, '· ' + t('unrev')), e.local ? h('span', { class: 'chip' }, t('local')) : null, e.status !== 'accepted' ? h('span', { class: 'chip st' }, t(e.status)) : null));
+}
+
+function toggleKit(id) { state.kit.has(id) ? state.kit.delete(id) : state.kit.add(id); store.set('kit', [...state.kit]); render(); }
+
+function openDlg(...nodes) { const b = $('dlg-body'); b.replaceChildren(...nodes.flat().filter((n) => n != null && n !== false)); const d = $('dlg'); if (!d.open) d.showModal(); }
+const closeBtn = () => h('button', { class: 'btn', onclick: () => $('dlg').close() }, t('close'));
+function copy(text, msgEl) {
+  const done = () => { msgEl.className = 'msg ok'; msgEl.textContent = t('copied'); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done)); else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) { const ta = h('textarea', { class: 'sr' }); document.body.append(ta); ta.value = text; ta.select(); try { document.execCommand('copy'); done(); } catch { /* ignore */ } ta.remove(); }
+function download(name, text, type) {
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const cmds = (inst) => [
+  inst.winget && ['winget', `winget install --id ${inst.winget} -e`],
+  inst.brew && ['brew', `brew install ${inst.brew}`],
+  inst.cask && ['brew', `brew install --cask ${inst.cask}`],
+  inst.flatpak && ['flatpak', `flatpak install -y flathub ${inst.flatpak}`],
+].filter(Boolean);
+function installScript(items, kind) {
+  const lines = []; for (const e of items) for (const [k, c] of cmds(e.install || {})) if (k === kind) lines.push(c + '    # ' + e.name);
+  return (kind === 'winget' ? '# CATALOGUS kit\n' : '#!/bin/sh\n# CATALOGUS kit\n') + lines.join('\n') + '\n';
+}
+
+function openDetail(e) {
+  const url = safeUrl(e.homepage); const msg = h('span', { class: 'msg' });
+  const clean = (({ _hay, local, ...r }) => r)(e);
+  openDlg(
+    h('h2', { id: 'dlg-title' }, e.name),
+    h('p', {}, loc(e.summary)),
+    h('div', { class: 'row' }, h('span', { class: 'chip' }, catName(e.category)), ...e.platforms.map((p) => h('span', { class: 'chip' }, PLAT[p] || p)), h('span', { class: 'chip' }, `${t('license')}: ${e.license}`)),
+    h('h3', {}, t('criteria') + ' — ' + t('score', score(e))),
+    h('table', {}, h('tbody', {}, ...CRIT.map((k) => h('tr', {}, h('th', { scope: 'row' }, t('c_' + k)), h('td', {}, h('span', { class: 'mk ' + e.criteria[k], 'aria-hidden': 'true' }, MARK[e.criteria[k]]), ' ', t('v_' + e.criteria[k])))))),
+    e.install && cmds(e.install).length ? h('div', {}, h('h3', {}, t('install')), ...cmds(e.install).map(([, c]) => h('div', { class: 'row' }, h('code', {}, c), h('button', { class: 'btn', onclick: () => copy(c, msg) }, t('copy'))))) : null,
+    e.reviewed ? h('p', { class: 'score' }, `${t('rev')}: ${e.reviewed}`) : h('p', { class: 'unrev' }, t('unrevNote')),
+    e.sources?.length ? h('p', {}, h('strong', {}, t('sources') + ': '), ...e.sources.flatMap((u) => { const x = safeUrl(u); return x ? [h('a', { href: x, target: '_blank', rel: 'noopener noreferrer' }, new URL(x).hostname), ' '] : []; })) : null,
+    e.replaces?.length ? h('p', {}, h('strong', {}, t('replaces') + ': '), e.replaces.join(', ')) : null,
+    e.tags?.length ? h('p', {}, h('strong', {}, t('tags') + ': '), e.tags.join(', ')) : null,
+    h('div', { class: 'row' },
+      url ? h('a', { class: 'btn primary', href: url, target: '_blank', rel: 'noopener noreferrer' }, t('homepage') + ' ↗') : null,
+      h('button', { class: 'btn', onclick: () => toggleKitAndRefresh(e) }, t(state.kit.has(e.id) ? 'unstar' : 'star')),
+      h('button', { class: 'btn', onclick: () => copy(JSON.stringify(clean, null, 1), msg) }, t('copyJson')),
+      closeBtn(), msg),
+    e.status === 'rejected' && e.rejectedReason ? h('p', { class: 'unrev' }, `${t('rejected')}: ${loc(e.rejectedReason)}`) : null,
+    e.local ? h('div', { class: 'row' }, h('strong', {}, t('modTitle') + ':'),
+      h('button', { class: 'btn', onclick: () => setStatus(e, 'rejected') }, t('markRejected')), h('button', { class: 'btn', onclick: () => setStatus(e, 'accepted') }, t('accept'))) : null,
+    reviewBlock(e));
+}
+function setStatus(e, st) { const x = EXTRA.find((y) => y.id === e.id); if (!x) return; x.status = st; if (st === 'rejected') x.rejectedReason = { ro: S.ro.rejReason, en: S.en.rejReason }; else delete x.rejectedReason; store.set('extra', EXTRA); rebuild(); render(); openDetail(ALL.find((y) => y.id === e.id)); }
+function reviewBlock(e) {
+  const list = REVIEWS[e.id] || []; const ta = h('textarea', { maxlength: '1000', placeholder: t('reviewPh'), 'aria-label': t('reviewPh') });
+  return h('div', {}, h('h3', {}, t('revs')), ...(list.length ? list.slice().reverse().map((r) => h('div', { class: 'rv' }, h('span', { class: 'score' }, r.date + ' '), r.text)) : [h('p', { class: 'score' }, t('noReviews'))]), ta,
+    h('button', { class: 'btn', onclick: () => { const v = ta.value.trim(); if (!v) return; (REVIEWS[e.id] = REVIEWS[e.id] || []).push({ date: new Date().toISOString().slice(0, 10), text: v }); store.set('reviews', REVIEWS); openDetail(e); } }, t('saveReview')));
+}
+function openReviews() {
+  const all = Object.entries(REVIEWS).flatMap(([id, l]) => l.map((r) => ({ id, ...r }))).sort((a, b) => b.date.localeCompare(a.date));
+  const name = (id) => ALL.find((e) => e.id === id)?.name || id;
+  openDlg(h('h2', { id: 'dlg-title' }, t('reviewsTitle')), ...(all.length ? all.map((r) => h('div', { class: 'rv' }, h('span', { class: 'score' }, r.date + ' '), h('strong', {}, name(r.id) + ': '), r.text)) : [h('p', {}, t('noReviews'))]),
+    h('div', { class: 'row' }, h('button', { class: 'btn', disabled: !all.length, onclick: () => download('catalogus-reviews.json', JSON.stringify(REVIEWS, null, 1), 'application/json') }, t('expRev')), closeBtn()));
+}
+function toggleKitAndRefresh(e) { toggleKit(e.id); openDetail(e); }
+
+function csvCell(v) { const x = String(v ?? ''); return /[",\n;]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+function exportCsv() {
+  const list = ALL.filter((e) => matches(e, false));
+  const head = ['id', 'name', 'category', 'platforms', 'license', 'family', 'score', ...CRIT, 'homepage', 'summary'];
+  const rows = list.map((e) => [e.id, e.name, e.category, e.platforms.join(' '), e.license, e.family, score(e), ...CRIT.map((k) => e.criteria[k]), e.homepage, loc(e.summary)]);
+  download('catalogus.csv', '\ufeff' + [head, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n', 'text/csv');
+}
+function openStats() {
+  const count = (f) => { const m = {}; for (const e of ALL) for (const k of [].concat(f(e))) m[k] = (m[k] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const block = (title, rows) => { const max = Math.max(...rows.map((r) => r[1]), 1); return h('div', {}, h('h3', {}, title), ...rows.map(([k, n]) => { const bar = h('div', { class: 'bar2' }); bar.style.width = (100 * n / max) + '%'; return h('div', { class: 'st-row' }, h('span', {}, k), bar, h('span', { class: 'score' }, n)); })); };
+  const avg = (ALL.reduce((s2, e) => s2 + score(e), 0) / ALL.length).toFixed(2);
+  openDlg(h('h2', { id: 'dlg-title' }, t('statsTitle')),
+    h('p', {}, `${t('total')}: `, h('strong', {}, ALL.length), ` · ${t('avg')}: `, h('strong', {}, avg), ` · ${t('withInstall')}: `, h('strong', {}, ALL.filter((e) => e.install).length), ` · ${t('reviewedN')}: `, h('strong', {}, ALL.filter((e) => e.reviewed).length)),
+    block(t('byCat'), count((e) => catName(e.category))), block(t('byPlat'), count((e) => e.platforms.map((p) => PLAT[p]))), block(t('byFam'), count((e) => t('fam_' + e.family))),
+    h('div', { class: 'row' }, closeBtn()));
+}
+function openCompare() {
+  const items = ALL.filter((e) => state.cmp.has(e.id));
+  const row = (label, f) => h('tr', {}, h('th', { scope: 'row' }, label), ...items.map((e) => h('td', {}, f(e))));
+  openDlg(h('h2', { id: 'dlg-title' }, t('cmp')),
+    h('div', { class: 'cmpt' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}), ...items.map((e) => h('th', { scope: 'col' }, e.name)))), h('tbody', {},
+      row(t('summary'), (e) => loc(e.summary)), row(t('category'), (e) => catName(e.category)), row(t('platforms'), (e) => e.platforms.map((p) => PLAT[p]).join(', ')), row(t('license'), (e) => e.license),
+      ...CRIT.map((k) => row(t('c_' + k), (e) => `${MARK[e.criteria[k]]} ${t('v_' + e.criteria[k])}`)),
+      row(t('score', ''), (e) => t('score', score(e))), row(t('replaces'), (e) => (e.replaces || []).join(', ') || '—'),
+      row(t('homepage'), (e) => { const u = safeUrl(e.homepage); return u ? h('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, new URL(u).hostname) : ''; })))),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { state.cmp.clear(); $('dlg').close(); } }, t('clear')), closeBtn()));
+}
+
+function openKit() {
+  const items = ALL.filter((e) => state.kit.has(e.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const md = () => `# ${t('kitTitle')}\n\n` + items.map((e) => `- **${e.name}** — ${loc(e.summary)} (${e.license}; ${e.platforms.map((p) => PLAT[p]).join(', ')}) — ${e.homepage}`).join('\n') + '\n';
+  openDlg(
+    h('h2', { id: 'dlg-title' }, `${t('kitTitle')} (${items.length})`),
+    items.length ? h('ul', {}, ...items.map((e) => h('li', {}, h('strong', {}, e.name), ' — ', loc(e.summary)))) : h('p', {}, t('kitEmpty')),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn primary', disabled: !items.length, onclick: () => download('catalogus-kit.md', md(), 'text/markdown') }, t('expMd')),
+      h('button', { class: 'btn', disabled: !items.length, onclick: () => download('catalogus-kit.json', JSON.stringify(items.map(({ _hay, local, ...r }) => r), null, 1), 'application/json') }, t('expJson')),
+      h('button', { class: 'btn', disabled: !items.some((e) => e.install?.winget), onclick: () => download('catalogus-kit-winget.ps1', installScript(items, 'winget'), 'text/plain') }, t('scriptWinget')),
+      h('button', { class: 'btn', disabled: !items.some((e) => e.install?.brew || e.install?.cask), onclick: () => download('catalogus-kit-brew.sh', installScript(items, 'brew'), 'text/x-shellscript') }, t('scriptBrew')),
+      h('button', { class: 'btn', disabled: !items.some((e) => e.install?.flatpak), onclick: () => download('catalogus-kit-flatpak.sh', installScript(items, 'flatpak'), 'text/x-shellscript') }, t('scriptFlatpak')),
+      h('button', { class: 'btn', disabled: !items.length, onclick: () => { state.kit.clear(); store.set('kit', []); render(); openKit(); } }, t('clear')),
+      closeBtn()));
+}
+
+function checkEntry(e) {
+  const need = (c, m) => { if (!c) throw new Error(m); };
+  need(e && typeof e === 'object', 'not an object');
+  need(/^[a-z0-9][a-z0-9.-]*$/.test(e.id || ''), 'id');
+  need(typeof e.name === 'string' && e.name, 'name');
+  need(DATA.categories.some((c) => c.id === e.category), 'category');
+  need(Array.isArray(e.platforms) && e.platforms.length && e.platforms.every((p) => PLAT[p]), 'platforms');
+  need(typeof e.license === 'string' && e.license, 'license');
+  need(safeUrl(e.homepage)?.startsWith('https://'), 'homepage (https)');
+  need(e.summary && e.summary.ro && e.summary.en && e.summary.ro.length <= 160 && e.summary.en.length <= 160, 'summary ro/en ≤160');
+  need(e.criteria && CRIT.every((k) => ['yes', 'partial', 'no', 'unknown'].includes(e.criteria[k])), 'criteria');
+  return { id: e.id, name: e.name, category: e.category, platforms: e.platforms, license: e.license, homepage: e.homepage,
+    summary: { ro: String(e.summary.ro), en: String(e.summary.en) }, replaces: (e.replaces || []).map(String), tags: (e.tags || []).map(String), criteria: Object.fromEntries(CRIT.map((k) => [k, e.criteria[k]])), reviewed: e.reviewed || null, status: 'pending' };
+}
+function importText(text, msg) {
+  try {
+    const raw = JSON.parse(text); const arr = Array.isArray(raw) ? raw : raw.entries || [raw];
+    const clean = arr.map(checkEntry); const ids = new Set(ALL.map((e) => e.id));
+    for (const c of clean) need(!ids.has(c.id), 'duplicate id: ' + c.id);
+    EXTRA = EXTRA.concat(clean); store.set('extra', EXTRA); rebuild(); render();
+    msg.className = 'msg ok'; msg.textContent = t('added', clean.length);
+  } catch (err) { msg.className = 'msg err'; msg.textContent = t('invalid', err.message); }
+  function need(c, m) { if (!c) throw new Error(m); }
+}
+function openAdd() {
+  const msg = h('div', { class: 'msg', role: 'status' });
+  const f = {}; const mk = (k, label, el, wide) => { f[k] = el; return h('label', { class: wide ? 'w' : '' }, label, el); };
+  const crit = CRIT.map((k) => { const s = h('select', {}, ...['unknown', 'yes', 'partial', 'no'].map((v) => h('option', { value: v }, t('v_' + v)))); f[k] = s; return h('label', {}, t('c_' + k), s); });
+  const area = h('textarea', { 'aria-label': 'JSON' });
+  const build = () => {
+    const o = { id: norm(f.name.value).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name: f.name.value.trim(), category: f.cat.value,
+      platforms: f.plat.value.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean), license: f.license.value.trim(), homepage: f.home.value.trim(),
+      summary: { ro: f.ro.value.trim(), en: f.en.value.trim() }, replaces: f.repl.value.split(',').map((x) => x.trim()).filter(Boolean), tags: [],
+      criteria: Object.fromEntries(CRIT.map((k) => [k, f[k].value])), reviewed: null };
+    return o;
+  };
+  const file = h('input', { type: 'file', accept: '.json,application/json', 'aria-label': t('pick'), onchange: (ev) => { const r = ev.target.files[0]; if (!r) return; const fr = new FileReader(); fr.onload = () => importText(String(fr.result), msg); fr.readAsText(r); } });
+  openDlg(
+    h('h2', { id: 'dlg-title' }, t('addTitle')), h('p', { class: 'score' }, t('addHelp')),
+    h('div', { class: 'form' },
+      mk('name', t('f_name'), h('input', { type: 'text' })),
+      mk('cat', t('f_cat'), h('select', {}, ...DATA.categories.map((c) => h('option', { value: c.id }, loc(c.name))))),
+      mk('plat', t('f_plat'), h('input', { type: 'text', value: 'windows, macos, linux' }), true),
+      mk('license', t('f_license'), h('input', { type: 'text' })),
+      mk('home', t('f_home'), h('input', { type: 'text', placeholder: 'https://' })),
+      mk('ro', t('f_ro'), h('textarea', { maxlength: '160' }), true), mk('en', t('f_en'), h('textarea', { maxlength: '160' }), true),
+      mk('repl', t('f_repl'), h('input', { type: 'text' }), true), ...crit),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', onclick: () => { area.value = JSON.stringify(build(), null, 1); } }, t('gen')),
+      h('button', { class: 'btn primary', onclick: () => importText(JSON.stringify(build()), msg) }, t('addLocal')),
+      h('button', { class: 'btn', onclick: () => copy(area.value || JSON.stringify(build(), null, 1), msg) }, t('copyJson'))),
+    h('p', {}, t('importLbl')), area,
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => importText(area.value, msg) }, t('importBtn')), file,
+      h('button', { class: 'btn', onclick: () => { EXTRA = []; store.set('extra', []); rebuild(); render(); msg.className = 'msg ok'; msg.textContent = t('removed'); } }, t('removeLocal')), closeBtn()),
+    msg);
+}
+
+function applyTheme() { if (state.theme) document.documentElement.dataset.theme = state.theme; else delete document.documentElement.dataset.theme; }
+$('q').addEventListener('input', (ev) => { state.q = ev.target.value; render(); $('q').focus(); });
+$('fam').addEventListener('change', (ev) => { state.fam = ev.target.value; render(); });
+$('min').addEventListener('change', (ev) => { state.min = Number(ev.target.value); render(); });
+$('offline').addEventListener('change', (ev) => { state.offline = ev.target.checked; render(); });
+$('sort').addEventListener('change', (ev) => { state.sort = ev.target.value; render(); });
+$('reset').addEventListener('click', () => { Object.assign(state, { q: '', cat: '', tag: '', fam: '', min: 0, offline: false, rejected: false }); state.plats.clear(); $('q').value = ''; render(); });
+$('b-kit').addEventListener('click', openKit);
+$('b-stats').addEventListener('click', openStats);
+$('b-csv').addEventListener('click', exportCsv);
+$('b-cmp').addEventListener('click', openCompare);
+$('b-rev').addEventListener('click', openReviews);
+$('b-dice').addEventListener('click', () => { const l = ALL.filter((e) => matches(e, false)); const pool = l.length ? l : ALL; openDetail(pool[Math.floor(Math.random() * pool.length)]); });
+$('rejected').addEventListener('change', (ev) => { state.rejected = ev.target.checked; render(); });
+$('b-add').addEventListener('click', openAdd);
+$('lang').addEventListener('change', (ev) => { state.lang = ev.target.value; store.set('lang', state.lang); render(); });
+$('b-theme').addEventListener('click', () => {
+  const dark = state.theme ? state.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  state.theme = dark ? 'light' : 'dark'; store.set('theme', state.theme); applyTheme();
+});
+$('dlg').addEventListener('click', (ev) => { if (ev.target === $('dlg')) $('dlg').close(); });
+$('dlg').addEventListener('close', () => render());
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !$('dlg').open && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { ev.preventDefault(); $('q').focus(); }
+});
+window.addEventListener('hashchange', () => { loadHash(); render(); });
+applyTheme(); rebuild(); loadHash(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * 1'   # weekly link check
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest
+      - run: node tools/validate.mjs
+      - run: node tools/build.mjs
+      - run: node --test
+      - run: node tools/site.mjs
+      - run: node tools/docs.mjs && git diff --exit-code docs || (echo "docs/ nu e la zi: rulează node tools/build.mjs && node tools/docs.mjs" && exit 1)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogus
+          path: |
+            dist/catalogus.html
+            dist/site
+  links:
+    # Informational: dead links should not block a push.
+    runs-on: ubuntu-26.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: latest
+      - run: node tools/check-links.mjs
