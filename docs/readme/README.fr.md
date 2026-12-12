@@ -4,7 +4,7 @@
 
 > Catalogue de logiciels multiplateformes, entièrement locaux et sans pièges commerciaux (trade-free)
 
-CATALOGUS est une application hors ligne en un seul fichier, qui recense 202 programmes multiplateformes fonctionnant en local et respectueux des utilisateurs : open source, sans compte, sans télémétrie, sans publicité. Les descriptions sont originales (clean-room) ; les critères et les scores sont affichés ouvertement.
+CATALOGUS est une application hors ligne en un seul fichier, qui recense 212 programmes multiplateformes fonctionnant en local et respectueux des utilisateurs : open source, sans compte, sans télémétrie, sans publicité. Les descriptions sont originales (clean-room) ; les critères et les scores sont affichés ouvertement.
 
 **[Ouvrir l’application](../app.html)**
 

@@ -4,7 +4,7 @@
 
 > Katalog višeplatformskog, potpuno lokalnog softvera bez komercijalnih zamki (trade-free)
 
-CATALOGUS je izvanmrežna aplikacija u jednoj datoteci koja navodi 202 višeplatformskih programa što rade lokalno i poštuju korisnike: otvoreni kôd, bez računa, bez telemetrije, bez oglasa. Opisi su izvorni (clean-room); kriteriji i ocjene prikazani su otvoreno.
+CATALOGUS je izvanmrežna aplikacija u jednoj datoteci koja navodi 212 višeplatformskih programa što rade lokalno i poštuju korisnike: otvoreni kôd, bez računa, bez telemetrije, bez oglasa. Opisi su izvorni (clean-room); kriteriji i ocjene prikazani su otvoreno.
 
 **[Otvori aplikaciju](../app.html)**
 

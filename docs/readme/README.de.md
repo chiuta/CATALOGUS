@@ -4,7 +4,7 @@
 
 > Katalog plattformübergreifender, vollständig lokaler und werbe- sowie kommerzfreier (trade-free) Software
 
-CATALOGUS ist eine Offline-App in einer einzigen Datei mit 202 plattformübergreifenden Programmen, die lokal laufen und die Nutzer respektieren: Open Source, ohne Konto, ohne Telemetrie, ohne Werbung. Die Beschreibungen sind original (Clean-Room); Kriterien und Bewertungen sind offen einsehbar.
+CATALOGUS ist eine Offline-App in einer einzigen Datei mit 212 plattformübergreifenden Programmen, die lokal laufen und die Nutzer respektieren: Open Source, ohne Konto, ohne Telemetrie, ohne Werbung. Die Beschreibungen sind original (Clean-Room); Kriterien und Bewertungen sind offen einsehbar.
 
 **[App öffnen](../app.html)**
 

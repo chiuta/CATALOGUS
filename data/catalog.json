@@ -922,6 +922,37 @@
    ]
   },
   {
+   "id": "clipgrab",
+   "name": "ClipGrab",
+   "category": "video",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://clipgrab.org/",
+   "summary": {
+    "ro": "Descărcare și conversie de clipuri de pe site-uri video.",
+    "en": "Downloader and converter for clips from video sites."
+   },
+   "replaces": [],
+   "tags": [
+    "download"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "yes",
+    "noAccount": "yes",
+    "noTelemetry": "partial",
+    "noAds": "partial"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/clipgrab/"
+   ]
+  },
+  {
    "id": "codelite",
    "name": "CodeLite",
    "category": "dev",
@@ -1431,6 +1462,43 @@
    ]
   },
   {
+   "id": "element",
+   "name": "Element",
+   "category": "net",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+   ],
+   "license": "Apache-2.0",
+   "homepage": "https://element.io/",
+   "summary": {
+    "ro": "Client de mesagerie Matrix; necesită un cont pe un server Matrix.",
+    "en": "Matrix messaging client; needs an account on a Matrix server."
+   },
+   "replaces": [
+    "Slack",
+    "WhatsApp"
+   ],
+   "tags": [
+    "messenger",
+    "matrix"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "no",
+    "noAccount": "no",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/element/"
+   ]
+  },
+  {
    "id": "elisa",
    "name": "Elisa",
    "category": "audio",
@@ -1526,6 +1594,40 @@
     "winget": "Gyan.FFmpeg",
     "brew": "ffmpeg"
    }
+  },
+  {
+   "id": "filezilla",
+   "name": "FileZilla",
+   "category": "net",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://filezilla-project.org/",
+   "summary": {
+    "ro": "Client FTP/SFTP cross-platform; instalatorul Windows poate include oferte terțe.",
+    "en": "Cross-platform FTP/SFTP client; the Windows installer may bundle third-party offers."
+   },
+   "replaces": [
+    "WinSCP"
+   ],
+   "tags": [
+    "ftp",
+    "sftp"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "yes",
+    "noAccount": "yes",
+    "noTelemetry": "partial",
+    "noAds": "partial"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/filezilla/"
+   ]
   },
   {
    "id": "firefox",
@@ -2483,6 +2585,41 @@
    "reviewed": null,
    "sources": [
     "https://www.directory.trade-free.org/goods-services/jellyfin/"
+   ]
+  },
+  {
+   "id": "jitsi-meet",
+   "name": "Jitsi Meet",
+   "category": "net",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+   ],
+   "license": "Apache-2.0",
+   "homepage": "https://jitsi.org/jitsi-meet/",
+   "summary": {
+    "ro": "Videoconferințe open source, în browser sau aplicație, fără cont.",
+    "en": "Open-source video conferencing, in browser or app, no account needed."
+   },
+   "replaces": [
+    "Zoom"
+   ],
+   "tags": [
+    "video-call"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "no",
+    "noAccount": "yes",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/jitsi/"
    ]
   },
   {
@@ -3842,6 +3979,40 @@
    "reviewed": null
   },
   {
+   "id": "marble",
+   "name": "Marble",
+   "category": "science",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "license": "LGPL-2.1-or-later",
+   "homepage": "https://apps.kde.org/marble/",
+   "summary": {
+    "ro": "Glob virtual și atlas: Pământul și alte corpuri, cu hărți OpenStreetMap.",
+    "en": "Virtual globe and atlas: Earth and other bodies, with OpenStreetMap maps."
+   },
+   "replaces": [
+    "Google Earth"
+   ],
+   "tags": [
+    "maps",
+    "kde"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "yes",
+    "noAccount": "yes",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/marble/"
+   ]
+  },
+  {
    "id": "maxima",
    "name": "Maxima",
    "category": "science",
@@ -4374,6 +4545,40 @@
     "winget": "Ollama.Ollama",
     "brew": "ollama"
    }
+  },
+  {
+   "id": "onionshare",
+   "name": "OnionShare",
+   "category": "net",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "license": "GPL-3.0-or-later",
+   "homepage": "https://onionshare.org/",
+   "summary": {
+    "ro": "Trimite și primește fișiere în siguranță și anonim, prin rețeaua Tor.",
+    "en": "Send and receive files securely and anonymously over Tor."
+   },
+   "replaces": [
+    "WeTransfer"
+   ],
+   "tags": [
+    "privacy",
+    "files"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "partial",
+    "noAccount": "yes",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/onionshare/"
+   ]
   },
   {
    "id": "onlyoffice",
@@ -5568,6 +5773,42 @@
    ]
   },
   {
+   "id": "signal",
+   "name": "Signal",
+   "category": "net",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux",
+    "android",
+    "ios"
+   ],
+   "license": "AGPL-3.0-only",
+   "homepage": "https://signal.org/",
+   "summary": {
+    "ro": "Mesagerie cu criptare end-to-end; necesită un număr de telefon.",
+    "en": "End-to-end encrypted messenger; requires a phone number."
+   },
+   "replaces": [
+    "WhatsApp"
+   ],
+   "tags": [
+    "messenger",
+    "privacy"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "no",
+    "noAccount": "no",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/signal/"
+   ]
+  },
+  {
    "id": "simplex",
    "name": "SimpleX Chat",
    "category": "net",
@@ -5602,6 +5843,40 @@
    "reviewed": null,
    "sources": [
     "https://www.directory.trade-free.org/goods-services/simplex-chat/"
+   ]
+  },
+  {
+   "id": "simutrans",
+   "name": "Simutrans",
+   "category": "games",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "license": "Artistic-2.0",
+   "homepage": "https://www.simutrans.com/",
+   "summary": {
+    "ro": "Simulare de transport: construiești și conduci o afacere de transport.",
+    "en": "Transport simulation: build and run a successful transport business."
+   },
+   "replaces": [
+    "Transport Tycoon"
+   ],
+   "tags": [
+    "simulation",
+    "strategy"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "yes",
+    "noAccount": "yes",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/simutrans/"
    ]
   },
   {
@@ -5797,6 +6072,39 @@
     "noAds": "unknown"
    },
    "reviewed": null
+  },
+  {
+   "id": "subtitle-composer",
+   "name": "Subtitle Composer",
+   "category": "video",
+   "platforms": [
+    "windows",
+    "linux"
+   ],
+   "license": "GPL-2.0-or-later",
+   "homepage": "https://subtitlecomposer.kde.org/",
+   "summary": {
+    "ro": "Editor de subtitrări text, open source.",
+    "en": "Open-source text-based subtitle editor."
+   },
+   "replaces": [
+    "Aegisub"
+   ],
+   "tags": [
+    "subtitles",
+    "kde"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "yes",
+    "noAccount": "yes",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/subtitle-composer/"
+   ]
   },
   {
    "id": "super-productivity",
@@ -6150,6 +6458,41 @@
    ]
   },
   {
+   "id": "tiddlywiki",
+   "name": "TiddlyWiki",
+   "category": "notes",
+   "platforms": [
+    "windows",
+    "macos",
+    "linux"
+   ],
+   "license": "BSD-3-Clause",
+   "homepage": "https://tiddlywiki.com/",
+   "summary": {
+    "ro": "Wiki personal și caiet non-liniar; poate fi un singur fișier HTML.",
+    "en": "Personal wiki and non-linear notebook; can be a single HTML file."
+   },
+   "replaces": [
+    "Evernote",
+    "Notion"
+   ],
+   "tags": [
+    "wiki",
+    "notes"
+   ],
+   "criteria": {
+    "openSource": "yes",
+    "offline": "yes",
+    "noAccount": "yes",
+    "noTelemetry": "yes",
+    "noAds": "yes"
+   },
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/tiddlywiki/"
+   ]
+  },
+  {
    "id": "tiled",
    "name": "Tiled",
    "category": "graphics",
@@ -6242,7 +6585,10 @@
     "winget": "TorProject.TorBrowser",
     "cask": "tor-browser",
     "flatpak": "org.torproject.torbrowser-launcher"
-   }
+   },
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/tor/"
+   ]
   },
   {
    "id": "tox",
@@ -6409,7 +6755,10 @@
     "noTelemetry": "yes",
     "noAds": "yes"
    },
-   "reviewed": null
+   "reviewed": null,
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/ungoogled-chromium/"
+   ]
   },
   {
    "id": "veloren",
@@ -6610,7 +6959,10 @@
     "winget": "VideoLAN.VLC",
     "cask": "vlc",
     "flatpak": "org.videolan.VLC"
-   }
+   },
+   "sources": [
+    "https://www.directory.trade-free.org/goods-services/vlc-media-player/"
+   ]
   },
   {
    "id": "vscodium",

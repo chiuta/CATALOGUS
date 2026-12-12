@@ -4,7 +4,7 @@
 
 > Katalog softuerësh ndërplatformë, tërësisht lokalë dhe pa kurthe tregtare (trade-free)
 
-CATALOGUS është një aplikacion offline në një skedar të vetëm, që liston 202 programe ndërplatformë që punojnë lokalisht dhe respektojnë përdoruesit: kod i hapur, pa llogari, pa telemetri, pa reklama. Përshkrimet janë origjinale (clean-room); kriteret dhe pikët shfaqen hapur.
+CATALOGUS është një aplikacion offline në një skedar të vetëm, që liston 212 programe ndërplatformë që punojnë lokalisht dhe respektojnë përdoruesit: kod i hapur, pa llogari, pa telemetri, pa reklama. Përshkrimet janë origjinale (clean-room); kriteret dhe pikët shfaqen hapur.
 
 **[Hap aplikacionin](../app.html)**
 

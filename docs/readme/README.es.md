@@ -4,7 +4,7 @@
 
 > Catálogo de software multiplataforma, totalmente local y sin trampas comerciales (trade-free)
 
-CATALOGUS es una aplicación sin conexión en un solo archivo que reúne 202 programas multiplataforma que funcionan en local y respetan a los usuarios: código abierto, sin cuenta, sin telemetría, sin anuncios. Las descripciones son originales (clean-room); los criterios y las puntuaciones se muestran abiertamente.
+CATALOGUS es una aplicación sin conexión en un solo archivo que reúne 212 programas multiplataforma que funcionan en local y respetan a los usuarios: código abierto, sin cuenta, sin telemetría, sin anuncios. Las descripciones son originales (clean-room); los criterios y las puntuaciones se muestran abiertamente.
 
 **[Abrir la aplicación](../app.html)**
 

@@ -4,7 +4,7 @@
 
 > Katalogo de plurplatforma, tute loka kaj komerce senkaptila (trade-free) softvaro
 
-CATALOGUS estas senrete uzebla aplikaĵo en unu dosiero, kiu listigas 202 plurplatformajn programojn, kiuj funkcias loke kaj respektas la uzantojn: malfermita kodo, sen konto, sen telemezuro, sen reklamoj. La priskriboj estas originalaj (clean-room); la kriterioj kaj poentoj estas malkaŝe montrataj.
+CATALOGUS estas senrete uzebla aplikaĵo en unu dosiero, kiu listigas 212 plurplatformajn programojn, kiuj funkcias loke kaj respektas la uzantojn: malfermita kodo, sen konto, sen telemezuro, sen reklamoj. La priskriboj estas originalaj (clean-room); la kriterioj kaj poentoj estas malkaŝe montrataj.
 
 **[Malfermi la aplikaĵon](../app.html)**
 

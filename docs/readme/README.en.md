@@ -4,7 +4,7 @@
 
 > Catalog of cross-platform, fully local, trade-free software
 
-CATALOGUS is a single-file offline app listing 202 cross-platform programs that run locally and respect users: open source, no account, no telemetry, no ads. Descriptions are original (clean-room); the criteria and scores are shown openly.
+CATALOGUS is a single-file offline app listing 212 cross-platform programs that run locally and respect users: open source, no account, no telemetry, no ads. Descriptions are original (clean-room); the criteria and scores are shown openly.
 
 **[Open the app](../app.html)**
 

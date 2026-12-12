@@ -4,7 +4,7 @@
 
 > Platformfüggetlen, teljesen helyi és kereskedelmi csapdáktól mentes (trade-free) szoftverek katalógusa
 
-A CATALOGUS egyetlen fájlból álló, offline alkalmazás, amely 202 platformfüggetlen programot sorol fel: helyben futnak és tiszteletben tartják a felhasználókat – nyílt forráskód, fiók, telemetria és reklámok nélkül. A leírások eredetiek (clean-room); a szempontok és a pontszámok nyíltan láthatók.
+A CATALOGUS egyetlen fájlból álló, offline alkalmazás, amely 212 platformfüggetlen programot sorol fel: helyben futnak és tiszteletben tartják a felhasználókat – nyílt forráskód, fiók, telemetria és reklámok nélkül. A leírások eredetiek (clean-room); a szempontok és a pontszámok nyíltan láthatók.
 
 **[Az alkalmazás megnyitása](../app.html)**
 

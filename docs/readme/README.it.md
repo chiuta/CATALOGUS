@@ -4,7 +4,7 @@
 
 > Catalogo di software multipiattaforma, completamente locale e senza trappole commerciali (trade-free)
 
-CATALOGUS è un’app offline in un unico file che elenca 202 programmi multipiattaforma eseguiti in locale e rispettosi degli utenti: open source, senza account, senza telemetria, senza pubblicità. Le descrizioni sono originali (clean-room); criteri e punteggi sono mostrati apertamente.
+CATALOGUS è un’app offline in un unico file che elenca 212 programmi multipiattaforma eseguiti in locale e rispettosi degli utenti: open source, senza account, senza telemetria, senza pubblicità. Le descrizioni sono originali (clean-room); criteri e punteggi sono mostrati apertamente.
 
 **[Apri l’app](../app.html)**
 

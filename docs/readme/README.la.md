@@ -4,7 +4,7 @@
 
 > Catalogus programmatum multis suggestis aptorum, omnino localium et sine laqueis mercatoriis (trade-free)
 
-CATALOGUS est applicatio sine rete in uno documento, quae 202 programmata multis suggestis apta enumerat, quae localiter operantur et utentes observant: fons apertus, sine ratione, sine telemetria, sine publicitate. Descriptiones sunt originales (clean-room); criteria et puncta aperte monstrantur.
+CATALOGUS est applicatio sine rete in uno documento, quae 212 programmata multis suggestis apta enumerat, quae localiter operantur et utentes observant: fons apertus, sine ratione, sine telemetria, sine publicitate. Descriptiones sunt originales (clean-room); criteria et puncta aperte monstrantur.
 
 **[Applicationem aperire](../app.html)**
 

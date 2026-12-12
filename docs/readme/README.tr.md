@@ -4,7 +4,7 @@
 
 > Çok platformlu, tamamen yerel ve ticari tuzaklardan arınmış (trade-free) yazılım kataloğu
 
-CATALOGUS, yerel çalışan ve kullanıcılara saygı duyan 202 çok platformlu programı listeleyen, tek dosyalık çevrimdışı bir uygulamadır: açık kaynak, hesapsız, telemetrisiz, reklamsız. Açıklamalar özgündür (clean-room); ölçütler ve puanlar açıkça gösterilir.
+CATALOGUS, yerel çalışan ve kullanıcılara saygı duyan 212 çok platformlu programı listeleyen, tek dosyalık çevrimdışı bir uygulamadır: açık kaynak, hesapsız, telemetrisiz, reklamsız. Açıklamalar özgündür (clean-room); ölçütler ve puanlar açıkça gösterilir.
 
 **[Uygulamayı aç](../app.html)**
 

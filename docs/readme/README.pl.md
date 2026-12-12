@@ -4,7 +4,7 @@
 
 > Katalog wieloplatformowego, w pełni lokalnego oprogramowania bez pułapek komercyjnych (trade-free)
 
-CATALOGUS to aplikacja offline w jednym pliku, zawierająca 202 wieloplatformowych programów, które działają lokalnie i szanują użytkowników: otwarty kod, bez konta, bez telemetrii, bez reklam. Opisy są oryginalne (clean-room); kryteria i oceny są pokazane otwarcie.
+CATALOGUS to aplikacja offline w jednym pliku, zawierająca 212 wieloplatformowych programów, które działają lokalnie i szanują użytkowników: otwarty kod, bez konta, bez telemetrii, bez reklam. Opisy są oryginalne (clean-room); kryteria i oceny są pokazane otwarcie.
 
 **[Otwórz aplikację](../app.html)**
 

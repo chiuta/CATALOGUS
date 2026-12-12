@@ -4,7 +4,7 @@
 
 > Katalogo le programengo pe but platformi, sa pe lokalo thaj bi komerciale kandimata (trade-free)
 
-CATALOGUS si jekh aplikacia offline ando jekh file, kaj sikavel 202 programe pe but platformi save ćalen lokalno thaj respektuin le manuśen: putardo kodo, bi kontosko, bi telemetria, bi reklame. O dikhipa si originale (clean-room); o kriteria thaj e punktia sikavena putardes.
+CATALOGUS si jekh aplikacia offline ando jekh file, kaj sikavel 212 programe pe but platformi save ćalen lokalno thaj respektuin le manuśen: putardo kodo, bi kontosko, bi telemetria, bi reklame. O dikhipa si originale (clean-room); o kriteria thaj e punktia sikavena putardes.
 
 **[Putrav i aplikacia](../app.html)**
 

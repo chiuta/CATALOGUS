@@ -4,7 +4,7 @@
 
 > Catalog de software cross-platform, complet local și fără capcane comerciale (trade-free)
 
-CATALOGUS este o aplicație offline dintr-un singur fișier, cu 202 de programe cross-platform care rulează local și respectă utilizatorii: cod deschis, fără cont, fără telemetrie, fără reclame. Descrierile sunt originale (clean-room), iar criteriile și scorurile sunt afișate deschis.
+CATALOGUS este o aplicație offline dintr-un singur fișier, cu 212 de programe cross-platform care rulează local și respectă utilizatorii: cod deschis, fără cont, fără telemetrie, fără reclame. Descrierile sunt originale (clean-room), iar criteriile și scorurile sunt afișate deschis.
 
 **[Deschide aplicația](../app.html)**
 

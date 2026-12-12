@@ -4,7 +4,7 @@
 
 > Katalog multiplatformního, zcela lokálního softwaru bez obchodních pastí (trade-free)
 
-CATALOGUS je offline aplikace v jediném souboru, která uvádí 202 multiplatformních programů běžících lokálně a respektujících uživatele: otevřený kód, bez účtu, bez telemetrie, bez reklam. Popisy jsou původní (clean-room); kritéria a skóre jsou zobrazena otevřeně.
+CATALOGUS je offline aplikace v jediném souboru, která uvádí 212 multiplatformních programů běžících lokálně a respektujících uživatele: otevřený kód, bez účtu, bez telemetrie, bez reklam. Popisy jsou původní (clean-room); kritéria a skóre jsou zobrazena otevřeně.
 
 **[Otevřít aplikaci](../app.html)**
 
