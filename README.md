@@ -74,3 +74,7 @@ S-au preluat doar numele, categoria și legătura către programele care ruleaz�
 - Audit de accesibilitate cu axe-core: 0 probleme (pagină principală clar/întunecat, detaliu, adăugare, statistici).
 
 - `node tools/docs.mjs` — generează pagina de prezentare și README-urile în 27 de limbi (traducerile minorităților și latina merită revizuite de vorbitori nativi).
+
+## Calitate și securitate
+
+Verificări rulate local pe `cli/` (Rust 1.97): `cargo clippy --all-targets -- -D warnings` — trece; `cargo test` — trece (2 teste); `cargo fmt --check` — **nu trece încă** (diferențe de formatare în `cli/src/main.rs`); `cargo audit` — nerulat (instrument indisponibil). Politica de raportare: [SECURITY.md](SECURITY.md); actualizări automate de dependențe: Dependabot (cargo, GitHub Actions).
